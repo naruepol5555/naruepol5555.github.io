@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เย็นนี้ทำไรดี</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --green1: #43e97b;
+      --green2: #38f9d7;
+      --accentA: linear-gradient(45deg,#43e97b,#38f9d7);
+      --accentB: linear-gradient(45deg,#4facfe,#00f2fe);
+    }
+
+    *{box-sizing:border-box;}
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #0b3b12;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green1), var(--green2));
+      background-attachment: fixed;
+    }
+
+    header {
+      padding: 40px 20px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #114b22;
+      margin: 0;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .choices {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .btn {
+      font-size: 60px;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: var(--accentA);
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover { 
+      transform: scale(1.1);
+      background: var(--accentB);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .small {
+      font-size: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      background: rgba(255,255,255,0.2);
+      color: #063f1a;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+    .small:hover { transform: scale(1.05); }
+
+    #scoreboard {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.25);
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.3);
+      font-weight: 700;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      min-width: 260px;
+    }
+
+    #scoreboard span { min-width: 70px; text-align:center; }
+
+    #result {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 18px 0 6px;
+      color: #114b22;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+    }
+
+    #punishment {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 6px 0 8px;
+      color: #b91c1c;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    #winMessage {
+      font-size: 36px;
+      font-weight: 900;
+      margin: 12px 0 0;
+      color: #0b6623;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      padding: 12px;
+      text-align: center;
+      background: rgba(255,255,255,0.15);
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Floating About Me button */
+    #aboutMeBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      font-size: 22px;
+      padding: 16px 22px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      background: var(--accentA);
+      color: white;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 50;
+    }
+    #aboutMeBtn:hover{
+      transform: scale(1.1);
+      background: var(--accentB);
+    }
+
+    /* About Me Modal */
+    #aboutMe {
+      display:none;
+      position: fixed;
+      top:50%;
+      left:50%;
+      transform: translate(-50%,-50%);
+      background: rgba(255,255,255,0.95);
+      padding: 28px 32px;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      max-width: 90%;
+      width: 450px;
+      text-align: left;
+      color:#0b3b12;
+      z-index: 100;
+      animation: fadeIn 0.3s ease forwards;
+    }
+    #aboutMe h2{
+      margin-top:0;
+      color:#1b5e20;
+    }
+    #aboutMe p{
+      margin:8px 0;
+      font-size:16px;
+      line-height:1.4;
+    }
+    #aboutMeClose{
+      display:block;
+      text-align:right;
+      cursor:pointer;
+      font-size:22px;
+      color:#d32f2f;
+      margin-bottom:8px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translate(-50%, -60%);}
+      to {opacity:1; transform: translate(-50%, -50%);}
+    }
+
+    @media (max-width:480px){
+      h1{ font-size:2.2rem }
+      .btn{ width:100px; height:100px; font-size:40px }
+      #result{ font-size:24px }
+      #punishment{ font-size:20px }
+      #winMessage{ font-size:24px }
+      #aboutMe{ width:90% }
+      #aboutMe p{ font-size:14px }
+      #aboutMeBtn{ font-size:18px; padding:12px 16px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>เย็นนี้ทำไร 🤔</h1>
+  </header>
+
+  <div class="content">
+    <div class="choices" role="group" aria-label="เลือก">
+      <button class="btn" onclick="play('ค้อน')" aria-label="ค้อน">✊</button>
+      <button class="btn" onclick="play('กรรไกร')" aria-label="กรรไกร">✌️</button>
+      <button class="btn" onclick="play('กระดาษ')" aria-label="กระดาษ">✋</button>
+    </div>
+
+    <div class="controls">
+      <button class="small" onclick="resetGame()">🔁 รีเซ็ต</button>
+      <div id="scoreboard">
+        <span id="pWins">ชนะ: 0</span>
+        <span id="aWins">AI: 0</span>
+        <span id="total">เล่น: 0</span>
+      </div>
+    </div>
+
+    <p id="result" aria-live="polite"></p>
+    <p id="punishment" aria-live="polite"></p>
+    <p id="winMessage" aria-live="polite"></p>
+  </div>
+
+  <!-- Floating About Me Button -->
+  <button id="aboutMeBtn" onclick="showAbout()">ℹ️ About Me</button>
+
+  <!-- About Me Modal -->
+  <div id="aboutMe">
+    <span id="aboutMeClose" onclick="closeAbout()">✖</span>
+    <h2>Name: Naruepol Areeruk</h2>
+    <p>เว็ปนี้จัดทำขึ้นสำหรับคนที่ไม่รู้ตอนเย็นจะทำอะไรแต่อยากออกกำลังกายอยากแข่งขันในเวลาเดียวกันเพื่อสนุกและฝึกการออกกำลังกาย พร้อมให้ผู้เล่นได้ผ่อนคลายและเพลิดเพลินกับการตัดสินใจอย่างรวดเร็ว ทางเราขอให้เว็ปเย็นนี้ทำไรเป็นส่วนหนึ่งให้คุณแข็งแรงและมีความสุข</p>
+    <p>Email: naruepol2550@gmail.com</p>
+    <p>Phone: 0631412716</p>
+    <p>School: Angthong Patthamarot Witthayakhom School</p>
+  </div>
+
+  <footer>สร้างโดย Naruepol 👨‍💻 | เกมเพื่อความสนุก 🎉</footer>
+
+  <script>
+    const PLAYER_WIN_GOAL = 10;
+    const punishments = ["ลุกนั่ง","วิดพื้น","กระโดดตบ","Squat","แพลงก์ (Plank)"];
+
+    let playerWins = 0;
+    let aiWins = 0;
+    let totalPlays = 0;
+
+    function play(userChoice){
+      const choices = ["ค้อน","กรรไกร","กระดาษ"];
+      const aiChoice = choices[Math.floor(Math.random()*choices.length)];
+      totalPlays++;
+
+      let resultText = "";
+      let punishmentText = "";
+
+      if(userChoice === aiChoice){
+        resultText = `เสมอ — คุณ: ${userChoice} | AI: ${aiChoice}`;
+      } else if(
+        (userChoice==="ค้อน" && aiChoice==="กรรไกร") ||
+        (userChoice==="กรรไกร" && aiChoice==="กระดาษ") ||
+        (userChoice==="กระดาษ" && aiChoice==="ค้อน")
+      ){
+        playerWins++;
+        resultText = `คุณชนะ! 🎉 — ${userChoice} ชนะ ${aiChoice}`;
+      } else {
+        aiWins++;
+        resultText = `คุณแพ้! 😢 — ${aiChoice} ชนะ ${userChoice}`;
+        const ex = punishments[Math.floor(Math.random()*punishments.length)];
+        const times = Math.floor(Math.random()*20)+1;
+        punishmentText = `บทลงโทษ: ${ex} ${times} ครั้ง! 💪`;
+      }
+
+      document.getElementById('result').innerText = resultText;
+      document.getElementById('punishment').innerText = punishmentText;
+      document.getElementById('pWins').innerText = `ชนะ: ${playerWins}`;
+      document.getElementById('aWins').innerText = `AI: ${aiWins}`;
+      document.getElementById('total').innerText = `เล่น: ${totalPlays}`;
+
+      if(playerWins >= PLAYER_WIN_GOAL){
+        document.getElementById('winMessage').innerText = "วันนี้พักได้แล้ว 🎊👏";
+      } else {
+        document.getElementById('winMessage').innerText = "";
+      }
+    }
+
+    function resetGame(){
+      playerWins = 0;
+      aiWins = 0;
+      totalPlays = 0;
+      document.getElementById('pWins').innerText = `ชนะ: ${playerWins}`;
+      document.getElementById('aWins').innerText = `AI: ${aiWins}`;
+      document.getElementById('total').innerText = `เล่น: ${totalPlays}`;
+      document.getElementById('result').innerText = "";
+      document.getElementById('punishment').innerText = "";
+      document.getElementById('winMessage').innerText = "";
+    }
+
+    function showAbout(){
+      document.getElementById('aboutMe').style.display = 'block';
+    }
+    function closeAbout(){
+      document.getElementById('aboutMe').style.display = 'none';
+    }
+  </script> 
+</body>
+</html>
